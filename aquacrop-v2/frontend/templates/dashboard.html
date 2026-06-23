@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AquaCrop — Dashboard</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/static/css/dashboard.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="logo-icon">💧</div>
+        <div>
+          <span class="logo-name">AquaCrop</span>
+          <span class="logo-sub">Smart IoT Irrigation</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div class="conn-badge" id="connBadge">
+          <span class="conn-dot"></span>
+          <span id="connLabel">Connecting…</span>
+        </div>
+        <div class="last-update">Updated: <span id="lastUpdate">—</span></div>
+        <div class="farmer-chip">
+          <span class="farmer-chip-name" id="topFarmerName">—</span>
+          <span class="farmer-chip-loc" id="topFarmerLoc">—</span>
+        </div>
+        <a href="/farm-details" class="icon-btn" title="Farm Details">🌾</a>
+        <a href="/profile" class="icon-btn" title="Profile">⚙</a>
+        <a href="/logout" class="icon-btn danger" title="Logout">⎋</a>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- KPI STRIP -->
+      <div class="kpi-strip">
+        <div class="kpi-card">
+          <div class="kpi-label">Water Level</div>
+          <div class="kpi-val teal" id="kpiWater">— cm</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Rain Status</div>
+          <div class="kpi-val green" id="kpiRain">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">My Crops</div>
+          <div class="kpi-val dark" id="kpiCrops">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Need Irrigation</div>
+          <div class="kpi-val orange" id="kpiNeedIrr">—</div>
+        </div>
+        <div class="kpi-card">
+          <div class="kpi-label">Farm Size</div>
+          <div class="kpi-val dark" id="kpiFarm">—</div>
+        </div>
+      </div>
+
+      <!-- SENSOR PANELS -->
+      <div class="sensor-row">
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-icon blue">🌊</div>
+            <div>
+              <div class="panel-title">Water Level</div>
+              <div class="panel-sub">Ultrasonic Sensor</div>
+            </div>
+            <div class="panel-badge" id="waterBadge">—</div>
+          </div>
+          <div class="gauge-wrap">
+            <svg class="gauge-svg" viewBox="0 0 120 120">
+              <circle
+                cx="60"
+                cy="60"
+                r="50"
+                fill="none"
+                stroke="#e5e7eb"
+                stroke-width="10"
+              />
+              <circle
+                cx="60"
+                cy="60"
+                r="50"
+                fill="none"
+                stroke="#3b82f6"
+                stroke-width="10"
+                stroke-dasharray="314"
+                stroke-dashoffset="314"
+                stroke-linecap="round"
+                transform="rotate(-90 60 60)"
+                id="gaugeFill"
+                style="transition: stroke-dashoffset 1s ease"
+              />
+              <text
+                x="60"
+                y="55"
+                text-anchor="middle"
+                font-size="18"
+                font-weight="700"
+                fill="#111827"
+                id="gaugePct"
+              >
+                0%
+              </text>
+              <text
+                x="60"
+                y="74"
+                text-anchor="middle"
+                font-size="11"
+                fill="#6b7280"
+                id="gaugeCm"
+              >
+                0 cm
+              </text>
+            </svg>
+          </div>
+          <div class="water-bar-bg">
+            <div class="water-bar-fill" id="waterBarFill"></div>
+          </div>
+          <div class="water-bar-labels">
+            <span>0 cm</span><span>20 cm</span>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-icon green">🌦</div>
+            <div>
+              <div class="panel-title">Rain Status</div>
+              <div class="panel-sub">Rainfall Sensor</div>
+            </div>
+          </div>
+          <div class="rain-display">
+            <div class="rain-icon" id="rainIcon">☀️</div>
+            <div class="rain-label" id="rainLabel">No Rain</div>
+            <div class="rain-sub" id="rainSub">Sensors monitoring…</div>
+          </div>
+        </div>
+
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-icon teal">🧪</div>
+            <div>
+              <div class="panel-title">Water Quality</div>
+              <div class="panel-sub">Chemical Analysis</div>
+            </div>
+            <div class="panel-badge green" id="wqBadge">—</div>
+          </div>
+          <div class="wq-grid">
+            <div class="wq-item">
+              <div class="wq-name">pH Level</div>
+              <div class="wq-val" id="wqPh">—</div>
+              <div class="wq-bar">
+                <div class="wq-bar-fill" id="wqPhBar"></div>
+              </div>
+              <div class="wq-status" id="wqPhStatus">—</div>
+            </div>
+            <div class="wq-item">
+              <div class="wq-name">TDS (ppm)</div>
+              <div class="wq-val" id="wqTds">—</div>
+              <div class="wq-bar">
+                <div class="wq-bar-fill" id="wqTdsBar"></div>
+              </div>
+              <div class="wq-status" id="wqTdsStatus">—</div>
+            </div>
+            <div class="wq-item">
+              <div class="wq-name">Turbidity (NTU)</div>
+              <div class="wq-val" id="wqTurb">—</div>
+              <div class="wq-bar">
+                <div class="wq-bar-fill" id="wqTurbBar"></div>
+              </div>
+              <div class="wq-status" id="wqTurbStatus">—</div>
+            </div>
+          </div>
+          <div class="wq-note">💡 Connect pH/TDS sensors for real readings</div>
+        </div>
+      </div>
+
+      <!-- ALERT BANNER -->
+      <div class="alert-banner" id="alertBanner" style="display: none">
+        <span id="alertText"></span>
+      </div>
+
+      <!-- CROP SECTION -->
+      <div class="section-header">
+        <div>
+          <div class="section-title">
+            🌱 My Crop Irrigation Status &amp; Survival Time
+          </div>
+          <div class="section-formula">
+            Survival Days = Available Water (L) ÷ [FAO ET Rate × Land Area]
+          </div>
+        </div>
+      </div>
+
+      <!-- CATEGORY FILTER TABS -->
+      <div class="filter-bar">
+        <button
+          class="filter-btn active"
+          data-cat="All"
+          onclick="setFilter('All')"
+        >
+          All
+        </button>
+        <button
+          class="filter-btn"
+          data-cat="Grains"
+          onclick="setFilter('Grains')"
+        >
+          🌾 Grains
+        </button>
+        <button
+          class="filter-btn"
+          data-cat="Vegetables"
+          onclick="setFilter('Vegetables')"
+        >
+          🥬 Vegetables
+        </button>
+        <button
+          class="filter-btn"
+          data-cat="Fruits"
+          onclick="setFilter('Fruits')"
+        >
+          🍎 Fruits
+        </button>
+        <button
+          class="filter-btn"
+          data-cat="Flowers"
+          onclick="setFilter('Flowers')"
+        >
+          🌸 Flowers
+        </button>
+        <button class="filter-btn" data-cat="Cash" onclick="setFilter('Cash')">
+          💰 Cash Crops
+        </button>
+        <button
+          class="filter-btn"
+          data-cat="Pulses"
+          onclick="setFilter('Pulses')"
+        >
+          🫘 Pulses
+        </button>
+      </div>
+
+      <!-- CROPS GRID -->
+      <div class="crops-grid" id="cropsGrid">
+        <div class="loading-state">Loading your crops…</div>
+      </div>
+
+      <!-- ALERT LOG -->
+      <div class="alert-log-panel">
+        <div class="alert-log-title">🔔 Recent Alerts</div>
+        <div id="alertLog">
+          <div
+            style="
+              font-size: 0.75rem;
+              color: #6b7280;
+              text-align: center;
+              padding: 1rem;
+            "
+          >
+            No alerts yet
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- MODAL -->
+    <div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+      <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal-header">
+          <span id="modalTitle">Crop Detail</span>
+          <button class="modal-close" onclick="closeModal()">✕</button>
+        </div>
+        <div class="modal-body" id="modalBody"></div>
+      </div>
+    </div>
+
+    <script src="/static/js/dashboard.js"></script>
+  </body>
+</html>

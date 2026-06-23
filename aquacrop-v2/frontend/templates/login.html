@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AquaCrop — Login</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        min-height: 100vh;
+        background: linear-gradient(135deg, #f0fdf4, #dcfce7, #f0fdf4);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .card {
+        background: #fff;
+        border-radius: 20px;
+        padding: 2.5rem;
+        width: min(400px, 90vw);
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        margin-bottom: 2rem;
+      }
+      .logo-icon {
+        width: 44px;
+        height: 44px;
+        background: #16a34a;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 22px;
+      }
+      .logo-text h1 {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #14532d;
+      }
+      .logo-text p {
+        font-size: 0.75rem;
+        color: #6b7280;
+      }
+      h2 {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #111827;
+        margin-bottom: 0.4rem;
+      }
+      .sub {
+        font-size: 0.85rem;
+        color: #6b7280;
+        margin-bottom: 1.8rem;
+      }
+      label {
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 5px;
+      }
+      input {
+        width: 100%;
+        padding: 0.75rem 1rem;
+        border: 1.5px solid #e5e7eb;
+        border-radius: 10px;
+        font-size: 0.9rem;
+        outline: none;
+        transition: border 0.2s;
+        margin-bottom: 1rem;
+      }
+      input:focus {
+        border-color: #16a34a;
+      }
+      .btn {
+        width: 100%;
+        padding: 0.85rem;
+        background: #16a34a;
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        font-size: 0.95rem;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .btn:hover {
+        background: #15803d;
+      }
+      .error {
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #dc2626;
+        padding: 0.75rem;
+        border-radius: 8px;
+        font-size: 0.82rem;
+        margin-bottom: 1rem;
+      }
+      .register-link {
+        text-align: center;
+        font-size: 0.8rem;
+        color: #6b7280;
+        margin-top: 1.2rem;
+        padding-top: 1.2rem;
+        border-top: 1px solid #f3f4f6;
+      }
+      .register-link a {
+        color: #16a34a;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .hint {
+        text-align: center;
+        font-size: 0.72rem;
+        color: #9ca3af;
+        margin-top: 0.75rem;
+      }
+      .hint span {
+        color: #16a34a;
+        font-weight: 600;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="logo">
+        <div class="logo-icon">💧</div>
+        <div class="logo-text">
+          <h1>AquaCrop</h1>
+          <p>Smart IoT Irrigation</p>
+        </div>
+      </div>
+      <h2>Welcome back</h2>
+      <p class="sub">Sign in to monitor your crop irrigation</p>
+
+      {% if error %}
+      <div class="error">{{ error }}</div>
+      {% endif %}
+
+      <form method="POST">
+        <label>Username</label>
+        <input
+          type="text"
+          name="username"
+          placeholder="Enter your username"
+          required
+        />
+        <label>Password</label>
+        <input
+          type="password"
+          name="password"
+          placeholder="••••••••"
+          required
+        />
+        <button type="submit" class="btn">Sign In</button>
+      </form>
+
+      <div class="register-link">
+        New farmer? <a href="/register">Create account here</a>
+      </div>
+      <div class="hint">
+        Demo: <span>admin</span> / <span>AquaCrop2024!</span>
+      </div>
+    </div>
+  </body>
+</html>

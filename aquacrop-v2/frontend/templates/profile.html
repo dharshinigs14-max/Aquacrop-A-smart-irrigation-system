@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>AquaCrop — My Profile</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Inter", sans-serif;
+        background: #f8faf8;
+        min-height: 100vh;
+        padding: 2rem;
+      }
+      .card {
+        background: #fff;
+        border-radius: 20px;
+        padding: 2rem;
+        max-width: 700px;
+        margin: 0 auto;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08);
+      }
+      .header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 1.5rem;
+      }
+      h2 {
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #111827;
+      }
+      .back {
+        font-size: 0.8rem;
+        color: #16a34a;
+        text-decoration: none;
+        font-weight: 600;
+        border: 1px solid #bbf7d0;
+        padding: 5px 12px;
+        border-radius: 8px;
+      }
+      .section-title {
+        font-size: 0.82rem;
+        font-weight: 700;
+        color: #374151;
+        margin: 1.2rem 0 0.5rem;
+        padding-bottom: 0.4rem;
+        border-bottom: 1px solid #f3f4f6;
+      }
+      label.field-label {
+        display: block;
+        font-size: 0.72rem;
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 4px;
+      }
+      input[type="text"],
+      input[type="password"] {
+        width: 100%;
+        padding: 0.7rem 0.9rem;
+        border: 1.5px solid #e5e7eb;
+        border-radius: 10px;
+        font-size: 0.87rem;
+        outline: none;
+        margin-bottom: 1rem;
+      }
+      input:focus {
+        border-color: #16a34a;
+      }
+      .category {
+        margin-bottom: 1rem;
+      }
+      .category-name {
+        font-size: 0.7rem;
+        font-weight: 600;
+        color: #16a34a;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        margin-bottom: 6px;
+        padding: 3px 8px;
+        background: #f0fdf4;
+        border-radius: 5px;
+        display: inline-block;
+      }
+      .crops-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        gap: 6px;
+        margin-top: 5px;
+      }
+      .crop-check {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        padding: 7px 10px;
+        border: 1.5px solid #e5e7eb;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 0.78rem;
+        transition: all 0.15s;
+        user-select: none;
+      }
+      .crop-check:hover {
+        border-color: #16a34a;
+      }
+      .crop-check input {
+        accent-color: #16a34a;
+        width: 13px;
+        height: 13px;
+      }
+      .crop-check.selected {
+        border-color: #16a34a;
+        background: #f0fdf4;
+        color: #15803d;
+        font-weight: 500;
+      }
+      .pass-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 1rem;
+      }
+      .btn {
+        width: 100%;
+        padding: 0.85rem;
+        background: #16a34a;
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 0.5rem;
+      }
+      .btn:hover {
+        background: #15803d;
+      }
+      .success {
+        background: #f0fdf4;
+        border: 1px solid #bbf7d0;
+        color: #16a34a;
+        padding: 0.7rem;
+        border-radius: 8px;
+        font-size: 0.8rem;
+        margin-bottom: 1rem;
+      }
+      .error {
+        background: #fef2f2;
+        border: 1px solid #fecaca;
+        color: #dc2626;
+        padding: 0.7rem;
+        border-radius: 8px;
+        font-size: 0.8rem;
+        margin-bottom: 1rem;
+      }
+      .count-bar {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 0.5rem;
+      }
+      .select-btn {
+        font-size: 0.7rem;
+        color: #16a34a;
+        background: none;
+        border: 1px solid #bbf7d0;
+        border-radius: 5px;
+        padding: 3px 8px;
+        cursor: pointer;
+      }
+      .hint {
+        font-size: 0.68rem;
+        color: #9ca3af;
+        margin-top: -0.75rem;
+        margin-bottom: 0.75rem;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <div class="header">
+        <h2>My Farm Profile — {{ farmer.name }}</h2>
+        <a href="/dashboard" class="back">← Dashboard</a>
+      </div>
+
+      {% if message %}
+      <div class="success">✓ {{ message }}</div>
+      {% endif %} {% if error %}
+      <div class="error">✗ {{ error }}</div>
+      {% endif %}
+
+      <form method="POST">
+        <!-- Location -->
+        <div class="section-title">Farm Details</div>
+        <label class="field-label">Village / District</label>
+        <input
+          type="text"
+          name="location"
+          value="{{ farmer.location }}"
+          placeholder="Your location"
+        />
+
+        <!-- Crops by category -->
+        <div class="section-title">
+          My Crops
+          <span
+            style="
+              font-size: 0.7rem;
+              font-weight: 400;
+              color: #6b7280;
+              margin-left: 8px;
+            "
+            >Select all crops you grow</span
+          >
+        </div>
+        <div class="count-bar">
+          <span style="font-size: 0.72rem; color: #6b7280" id="countLabel"
+            >{{ farmer.crops|length }} selected</span
+          >
+          <button type="button" class="select-btn" onclick="clearAll()">
+            Clear all
+          </button>
+        </div>
+
+        {% for category, crops in crop_categories.items() %}
+        <div class="category">
+          <div class="category-name">{{ category }}</div>
+          <div class="crops-grid">
+            {% for crop in crops %}
+            <label
+              class="crop-check {% if crop in farmer.crops %}selected{% endif %}"
+              id="lbl-{{ crop|replace(' ','-') }}"
+            >
+              <input
+                type="checkbox"
+                name="crops"
+                value="{{ crop }}"
+                {%
+                if
+                crop
+                in
+                farmer.crops
+                %}checked{%
+                endif
+                %}
+                onchange="updateCount(this)"
+              />
+              {{ crop }}
+            </label>
+            {% endfor %}
+          </div>
+        </div>
+        {% endfor %}
+
+        <!-- Password change — now with confirmation -->
+        <div class="section-title">Change Password</div>
+        <p class="hint">
+          Leave blank if you don't want to change your password
+        </p>
+        <div class="pass-row">
+          <div>
+            <label class="field-label">New Password</label>
+            <input
+              type="password"
+              name="new_password"
+              placeholder="Min 6 characters"
+            />
+          </div>
+          <div>
+            <label class="field-label">Confirm New Password</label>
+            <input
+              type="password"
+              name="confirm_password"
+              placeholder="Repeat new password"
+            />
+          </div>
+        </div>
+
+        <button type="submit" class="btn">Save All Changes</button>
+      </form>
+    </div>
+
+    <script>
+      function updateCount(cb) {
+        cb.closest("label").classList.toggle("selected", cb.checked);
+        const count = document.querySelectorAll(
+          "input[name=crops]:checked",
+        ).length;
+        document.getElementById("countLabel").textContent = count + " selected";
+      }
+      function clearAll() {
+        document.querySelectorAll("input[name=crops]").forEach((cb) => {
+          cb.checked = false;
+          cb.closest("label").classList.remove("selected");
+        });
+        document.getElementById("countLabel").textContent = "0 selected";
+      }
+    </script>
+  </body>
+</html>
